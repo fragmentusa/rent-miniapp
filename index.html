@@ -27,7 +27,7 @@
             overflow: hidden; 
         }
 
-        /* --- СНЕЖИНКИ --- */
+        /* Анимация снега */
         #snow-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 0; overflow: hidden;
@@ -48,13 +48,13 @@
             background: linear-gradient(180deg, rgba(15,17,21,0.9) 0%, rgba(15,17,21,0) 100%);
         }
         
-        .logo-wrap { position: relative; display: flex; align-items: center; padding-left: 5px;}
+        .logo-wrap { position: relative; display: flex; align-items: center; padding-left: 5px; padding-top: 5px;}
         .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; display: flex; align-items: baseline; gap: 3px; }
         .logo-dot { color: #4ade80; font-size: 10px; margin-bottom: 5px; }
         
-        /* Шапочка Деда Мороза */
+        /* Шапка Деда Мороза */
         .santa-hat {
-            position: absolute; top: -10px; left: -2px; width: 22px; height: 22px;
+            position: absolute; top: -8px; left: -2px; width: 22px; height: 22px;
             background: var(--red); border-radius: 50% 50% 10% 10%;
             transform: rotate(-25deg); z-index: 2;
             clip-path: polygon(10% 0, 90% 0, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
@@ -104,9 +104,8 @@
         }
         .card:active { transform: scale(0.97); }
         
-        .card-icon { width: 60px; height: 60px; background: white; border-radius: 16px; margin: 10px auto 15px; display: flex; justify-content: center; align-items: center; }
-        /* Картинки внутри карточек */
-        .card-icon img { width: 40px; height: 40px; object-fit: contain; }
+        .card-icon { width: 65px; height: 65px; background: white; border-radius: 16px; margin: 10px auto 15px; display: flex; justify-content: center; align-items: center; }
+        .card-icon img { width: 45px; height: 45px; object-fit: contain; }
         
         .card-title { text-align: center; font-weight: bold; font-size: 14px; margin-bottom: 15px; padding: 8px; border-radius: 8px; color: white; }
         .title-phone { background: #3b82f6; }
@@ -141,7 +140,7 @@
         .checkout-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
         
         .item-preview { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-        .item-preview-icon { width: 50px; height: 50px; background: #2a2d35; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold; color: #8ab4f8;}
+        .item-preview-icon { width: 50px; height: 50px; background: #2a2d35; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 14px; font-weight: bold; color: #8ab4f8;}
         .item-preview-info { display: flex; flex-direction: column; gap: 4px; }
         .item-preview-info span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;}
         .item-preview-info b { font-size: 16px; }
@@ -222,18 +221,17 @@
             </div>
 
             <div class="filters">
-                <button class="filter-btn active" onclick="filterCards('all')">Все 41</button>
-                <button class="filter-btn" onclick="filterCards('vip')">👑 VIP 1</button>
-                <button class="filter-btn" onclick="filterCards('nft')">NFT Username 7</button>
-                <button class="filter-btn" onclick="filterCards('gift')">🎁 Подарки</button>
+                <button class="filter-btn active" onclick="filterCards('all', this)">Все 41</button>
+                <button class="filter-btn" onclick="filterCards('vip', this)">👑 VIP 1</button>
+                <button class="filter-btn" onclick="filterCards('nft', this)">NFT Username 7</button>
+                <button class="filter-btn" onclick="filterCards('gift', this)">🎁 Подарки</button>
             </div>
 
             <div class="grid" id="grid">
                 <!-- Plush Pepe -->
                 <div class="card" data-type="gift" onclick="openCheckout('Plush Pepe', '4.00')">
                     <div class="card-icon">
-                        <!-- Картинка подарка -->
-                        <img src="https://cdn-icons-png.flaticon.com/512/4213/4213179.png" alt="gift">
+                        <img src="https://em-content.zobj.net/source/apple/354/wrapped-gift_1f381.png" alt="gift">
                     </div>
                     <div class="card-title title-gold">Plush Pepe</div>
                     <div class="card-info"><div><span>В день</span><b>4.00 USDT</b></div><div style="text-align:right;"><span>Мин. цена</span><b>4.00 USDT</b></div></div>
@@ -429,14 +427,145 @@
             document.getElementById('user-initial').innerText = tg.initDataUnsafe.user.first_name.charAt(0).toUpperCase();
         }
 
-        // --- СНЕЖИНКИ (теперь работают) ---
+        // Снежинки
         const snowContainer = document.getElementById('snow-container');
-        for (let i = 0; i < 60; i++) {
+        for (let i = 0; i < 50; i++) {
             let snowflake = document.createElement('div');
             snowflake.classList.add('snowflake');
-            snowflake.innerHTML = '❅'; // Символ снежинки
+            snowflake.innerHTML = '❅';
             snowflake.style.left = Math.random() * 100 + 'vw';
             snowflake.style.animationDuration = Math.random() * 3 + 4 + 's'; 
             snowflake.style.opacity = Math.random() * 0.5 + 0.3;
             snowflake.style.fontSize = Math.random() * 10 + 8 + 'px';
-            snow
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowContainer.appendChild(snowflake);
+        }
+
+        // Переменные
+        let currentItem = "";
+        let currentBasePrice = 0;
+        let selectedTerm = "1 неделя";
+        let selectedTermText = "7 дн.";
+        let selectedPrice = "10.00";
+        let selectedMethod = "xrocket";
+
+        // Открытие оформления
+        function openCheckout(itemName, price) {
+            currentItem = itemName;
+            currentBasePrice = price;
+            
+            document.getElementById('preview-name').innerText = itemName;
+            document.getElementById('total-price').innerText = price + " USDT";
+            document.getElementById('order-name').innerText = itemName;
+            document.getElementById('order-price').innerText = price + " USDT";
+
+            if(itemName.includes('+888')) {
+                document.getElementById('preview-icon').innerText = "+888";
+                document.getElementById('preview-type').innerText = "Обычный номер";
+            } else if(itemName.includes('Pepe')) {
+                document.getElementById('preview-icon').innerText = "🎁";
+                document.getElementById('preview-type').innerText = "Подарок";
+            } else {
+                document.getElementById('preview-icon').innerText = "NFT";
+                document.getElementById('preview-type').innerText = "NFT Username";
+            }
+
+            document.getElementById('screen-checkout').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('screen-checkout').classList.remove('active');
+        }
+
+        // Выбор срока
+        function selectTerm(btn, termName, price) {
+            document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            selectedTerm = termName;
+            selectedPrice = price;
+            
+            if(termName === '1 неделя') selectedTermText = '7 дн.';
+            if(termName === '1 месяц') selectedTermText = '30 дн.';
+            if(termName === '6 месяцев') selectedTermText = '180 дн.';
+            if(termName === '1 год') selectedTermText = '365 дн.';
+
+            document.getElementById('total-price').innerText = price + " USDT";
+            document.getElementById('total-term').innerText = termName;
+            document.getElementById('order-price').innerText = price + " USDT";
+            document.getElementById('order-details-text').innerText = selectedTermText + " · rm_" + Math.random().toString(16).slice(2, 10);
+        }
+
+        // Выбор метода
+        function selectPay(btn, method) {
+            document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedMethod = method;
+
+            const btnRedirect = document.getElementById('pay-action-btn');
+            const sub = document.getElementById('waiting-subtitle');
+            
+            if(method === 'xrocket') {
+                btnRedirect.innerHTML = 'Открыть xRocket <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>';
+                sub.innerText = 'Твой заказ создан. Следующий шаг — оплата через xRocket.';
+            } else if(method === 'stars') {
+                btnRedirect.innerHTML = 'Оплатить Stars <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>';
+                sub.innerText = 'Твой заказ создан. Следующий шаг — оплата звёздами.';
+            } else if(method === 'ton') {
+                btnRedirect.innerHTML = 'Открыть Tonkeeper <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>';
+                sub.innerText = 'Твой заказ создан. Следующий шаг — перевод TON.';
+            }
+        }
+
+        // Продолжить
+        function proceedToPayment() {
+            document.getElementById('order-name').innerText = currentItem;
+            document.getElementById('order-price').innerText = selectedPrice + " USDT";
+            document.getElementById('order-details-text').innerText = selectedTermText + " · rm_" + Math.random().toString(16).slice(2, 10);
+
+            // Отправка боту
+            tg.sendData(JSON.stringify({
+                action: "create_invoice",
+                method: selectedMethod,
+                item: currentItem,
+                term: selectedTerm,
+                price: selectedPrice
+            }));
+
+            document.getElementById('screen-checkout').classList.remove('active');
+            document.getElementById('screen-waiting').classList.add('active');
+        }
+
+        function closeWaiting() {
+            document.getElementById('screen-waiting').classList.remove('active');
+        }
+
+        // Редирект на оплату
+        function doRedirect() {
+            if (selectedMethod === 'ton') {
+                window.open('https://app.tonkeeper.com/transfer/EQ...ТвойКошелек?amount=10000000000', '_blank');
+            } else if (selectedMethod === 'xrocket') {
+                tg.openTelegramLink('https://t.me/xRocket');
+            } else {
+                tg.showAlert("Счет на оплату Stars создан в чате с ботом!");
+            }
+        }
+
+        // Проверка статуса
+        function checkStatus() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // Фильтрация (починил кнопки)
+        function filterCards(type, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = (type === 'all' || card.dataset.type === type) ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
