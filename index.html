@@ -24,20 +24,21 @@
             height: 100vh; 
             display: flex; 
             flex-direction: column; 
-            overflow: hidden; /* Убираем скролл у body, он будет у контента */
+            overflow: hidden; 
         }
 
-        /* Анимация снега */
+        /* --- СНЕЖИНКИ --- */
         #snow-container {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 0; overflow: hidden;
         }
         .snowflake {
-            position: absolute; top: -10px; color: #fff; opacity: 0.7;
+            position: absolute; top: -20px; color: #fff; opacity: 0.8;
             font-size: 1.2em; animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
         }
         @keyframes fall {
-            to { transform: translateY(100vh); }
+            to { transform: translateY(105vh); }
         }
 
         /* Шапка */
@@ -47,23 +48,24 @@
             background: linear-gradient(180deg, rgba(15,17,21,0.9) 0%, rgba(15,17,21,0) 100%);
         }
         
-        .logo-wrap { position: relative; display: flex; align-items: center; }
+        .logo-wrap { position: relative; display: flex; align-items: center; padding-left: 5px;}
         .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; display: flex; align-items: baseline; gap: 3px; }
         .logo-dot { color: #4ade80; font-size: 10px; margin-bottom: 5px; }
         
-        /* Шапочка Деда Мороза для буквы r */
+        /* Шапочка Деда Мороза */
         .santa-hat {
-            position: absolute; top: -12px; left: 0px; width: 25px; height: 25px;
+            position: absolute; top: -10px; left: -2px; width: 22px; height: 22px;
             background: var(--red); border-radius: 50% 50% 10% 10%;
-            transform: rotate(-20deg); z-index: 2;
+            transform: rotate(-25deg); z-index: 2;
             clip-path: polygon(10% 0, 90% 0, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
         }
         .santa-hat::before {
             content: ''; position: absolute; bottom: -2px; left: -2px; right: -2px; height: 6px;
             background: #fff; border-radius: 5px; z-index: 3;
         }
         .santa-hat::after {
-            content: ''; position: absolute; top: -2px; right: -6px; width: 8px; height: 8px;
+            content: ''; position: absolute; top: -2px; right: -5px; width: 8px; height: 8px;
             background: #fff; border-radius: 50%; z-index: 3;
         }
 
@@ -77,7 +79,7 @@
         .content-scroll {
             flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 20px; position: relative; z-index: 10;
         }
-        .content-scroll::-webkit-scrollbar { display: none; } /* Скрываем полосу прокрутки */
+        .content-scroll::-webkit-scrollbar { display: none; }
 
         /* Поиск */
         .search-bar { 
@@ -103,12 +105,15 @@
         .card:active { transform: scale(0.97); }
         
         .card-icon { width: 60px; height: 60px; background: white; border-radius: 16px; margin: 10px auto 15px; display: flex; justify-content: center; align-items: center; }
-        .card-icon img { width: 40px; height: 40px; }
+        /* Картинки внутри карточек */
+        .card-icon img { width: 40px; height: 40px; object-fit: contain; }
         
         .card-title { text-align: center; font-weight: bold; font-size: 14px; margin-bottom: 15px; padding: 8px; border-radius: 8px; color: white; }
         .title-phone { background: #3b82f6; }
         .title-gold { background: #a07c42; }
         .title-vip { background: #b9478e; }
+        .title-green { background: #10b981; }
+        .title-purple { background: #8b5cf6; }
         
         .card-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: auto; }
         .card-info b { color: white; font-size: 13px; display: block; margin-top: 2px;}
@@ -123,16 +128,14 @@
         .nav-item.active { color: white; }
         .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
 
-        /* Экраны (SPA) */
+        /* Экраны */
         .screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 100; overflow-y: auto; padding-bottom: 30px;}
         .screen.active { display: block; animation: slideUp 0.3s ease; }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-        /* Шапка экрана */
         .screen-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; }
         .close-btn { width: 36px; height: 36px; background: var(--card-bg); border-radius: 50%; border: 1px solid var(--border); color: var(--muted); font-size: 20px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
 
-        /* Контент экрана оформления */
         .checkout-content { padding: 0 20px; }
         .checkout-title { font-size: 28px; font-weight: bold; margin-bottom: 5px; }
         .checkout-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
@@ -145,7 +148,6 @@
 
         .section-label { font-size: 14px; font-weight: bold; margin-bottom: 12px; }
         
-        /* Сетка сроков */
         .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px; }
         .term-btn { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; text-align: left; color: white; cursor: pointer; transition: 0.2s; }
         .term-btn.active { border-color: #8ab4f8; background: rgba(138, 180, 248, 0.1); }
@@ -153,7 +155,6 @@
         .term-btn .term-price { font-size: 12px; color: var(--muted); }
         .term-btn.active .term-price { color: #8ab4f8; }
 
-        /* Список оплаты */
         .pay-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
         .pay-method { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.2s; }
         .pay-method.active { border-color: #8ab4f8; background: rgba(138, 180, 248, 0.1); }
@@ -165,25 +166,21 @@
         .pay-method.active .radio-btn { border-color: #8ab4f8; }
         .pay-method.active .radio-btn::after { content: ''; width: 10px; height: 10px; background: #8ab4f8; border-radius: 50%; }
 
-        /* Промокод */
         .promo-box { display: flex; gap: 10px; margin-bottom: 25px; }
         .promo-box input { flex: 1; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; color: white; outline: none; font-size: 14px; }
         .promo-box button { background: #2a2d35; border: none; border-radius: 12px; padding: 0 20px; color: white; font-weight: bold; cursor: pointer; }
 
-        /* Итог */
         .total-box { background: var(--card-bg); border-radius: 16px; padding: 20px; display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
         .total-left span { color: var(--muted); font-size: 13px; display: block; margin-bottom: 5px;}
         .total-left b { font-size: 24px; }
         .total-right { text-align: right; font-size: 12px; color: var(--muted); }
 
-        /* Кнопки действий */
         .main-btn { width: 100%; background: #8ab4f8; color: #0f1115; border: none; border-radius: 16px; padding: 18px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px; transition: 0.2s; }
         .main-btn:active { transform: scale(0.98); }
         .secondary-btn { width: 100%; background: #2a2d35; color: white; border: none; border-radius: 16px; padding: 18px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 15px; }
         
         .footer-note { text-align: center; color: var(--muted); font-size: 12px; display: flex; justify-content: center; align-items: center; gap: 5px; }
 
-        /* Экран ожидания оплаты */
         .waiting-content { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; text-align: center; }
         .waiting-icon { width: 80px; height: 80px; background: white; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 25px; }
         .waiting-icon svg { width: 40px; height: 40px; fill: #2ea6ff; }
@@ -199,7 +196,6 @@
         .order-details-right span { color: var(--muted); font-size: 12px; display: block; margin-bottom: 5px;}
         .order-details-right b { font-size: 16px; }
 
-        /* Уведомление */
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #2a2d35; color: white; padding: 12px 20px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity 0.3s; z-index: 1000; pointer-events: none; text-align: center; width: 80%; border: 1px solid var(--border);}
         .toast.show { opacity: 1; }
     </style>
@@ -233,46 +229,65 @@
             </div>
 
             <div class="grid" id="grid">
-                <!-- Карточка 1 -->
-                <div class="card" data-type="gift" onclick="openCheckout('Подарок Plush Pepe', '4.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
+                <!-- Plush Pepe -->
+                <div class="card" data-type="gift" onclick="openCheckout('Plush Pepe', '4.00')">
+                    <div class="card-icon">
+                        <!-- Картинка подарка -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/4213/4213179.png" alt="gift">
+                    </div>
                     <div class="card-title title-gold">Plush Pepe</div>
                     <div class="card-info"><div><span>В день</span><b>4.00 USDT</b></div><div style="text-align:right;"><span>Мин. цена</span><b>4.00 USDT</b></div></div>
                 </div>
                 
-                <!-- Карточка 2 -->
+                <!-- VIP номер -->
                 <div class="card" data-type="vip" onclick="openCheckout('+888 0269 0269', '10.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
+                    <div class="card-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="tg">
+                    </div>
                     <div class="card-title title-vip">+888 0269 0269</div>
                     <div class="card-info"><div><span>В день</span><b>10.00 USDT</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
                 </div>
 
-                <!-- Карточка 3 -->
+                <!-- +888 0110 2425 -->
+                <div class="card" data-type="phone" onclick="openCheckout('+888 0110 2425', '10.00')">
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
+                    <div class="card-title title-gold" style="background:#a07c42;">+888 0110 2425</div>
+                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
+                </div>
+
+                <!-- +888 0354 8270 -->
+                <div class="card" data-type="phone" onclick="openCheckout('+888 0354 8270', '10.00')">
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
+                    <div class="card-title title-purple" style="background:#8b5cf6;">+888 0354 8270</div>
+                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
+                </div>
+
+                <!-- +888 0435 9687 -->
+                <div class="card" data-type="phone" onclick="openCheckout('+888 0435 9687', '10.00')">
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
+                    <div class="card-title title-phone" style="background:#3b82f6;">+888 0435 9687</div>
+                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
+                </div>
+
+                <!-- +888 0319 5274 -->
+                <div class="card" data-type="phone" onclick="openCheckout('+888 0319 5274', '10.00')">
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
+                    <div class="card-title title-green" style="background:#10b981;">+888 0319 5274</div>
+                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
+                </div>
+
+                <!-- @attack -->
                 <div class="card" data-type="nft" onclick="openCheckout('@attack', '5.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
                     <div class="card-title title-gold">@attack</div>
                     <div class="card-info"><div><span>В день</span><b>5.00 USDT</b></div><div style="text-align:right;"><span>Мин. цена</span><b>5.00 USDT</b></div></div>
                 </div>
 
-                <!-- Карточка 4 -->
-                <div class="card" data-type="phone" onclick="openCheckout('+888 0110 2425', '10.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
-                    <div class="card-title title-phone">+888 0110 2425</div>
-                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
-                </div>
-
-                <!-- Карточка 5 (для теста скролла) -->
-                <div class="card" data-type="phone" onclick="openCheckout('+888 0354 8270', '10.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
-                    <div class="card-title title-vip" style="background:#b9478e;">+888 0354 8270</div>
-                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
-                </div>
-
-                <!-- Карточка 6 (для теста скролла) -->
-                <div class="card" data-type="phone" onclick="openCheckout('+888 0435 9687', '10.00')">
-                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png"></div>
-                    <div class="card-title title-phone" style="background:#3b82f6;">+888 0435 9687</div>
-                    <div class="card-info"><div><span>В день</span><b>—</b></div><div style="text-align:right;"><span>Мин. цена</span><b>10.00 USDT</b></div></div>
+                <!-- @habibi -->
+                <div class="card" data-type="nft" onclick="openCheckout('@habibi', '5.00')">
+                    <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"></div>
+                    <div class="card-title title-gold">@habibi</div>
+                    <div class="card-info"><div><span>В день</span><b>5.00 USDT</b></div><div style="text-align:right;"><span>Мин. цена</span><b>5.00 USDT</b></div></div>
                 </div>
             </div>
         </div>
@@ -284,7 +299,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН ОФОРМЛЕНИЯ (без изменений) -->
+    <!-- ЭКРАН ОФОРМЛЕНИЯ -->
     <div class="screen" id="screen-checkout">
         <div class="screen-header">
             <div class="close-btn" onclick="closeCheckout()">✕</div>
@@ -371,7 +386,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН ОЖИДАНИЯ (без изменений) -->
+    <!-- ЭКРАН ОЖИДАНИЯ -->
     <div class="screen" id="screen-waiting">
         <div class="screen-header">
             <div class="close-btn" onclick="closeWaiting()">✕</div>
@@ -414,55 +429,14 @@
             document.getElementById('user-initial').innerText = tg.initDataUnsafe.user.first_name.charAt(0).toUpperCase();
         }
 
-        // --- АНИМАЦИЯ СНЕГА ---
+        // --- СНЕЖИНКИ (теперь работают) ---
         const snowContainer = document.getElementById('snow-container');
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 60; i++) {
             let snowflake = document.createElement('div');
             snowflake.classList.add('snowflake');
             snowflake.innerHTML = '❅'; // Символ снежинки
             snowflake.style.left = Math.random() * 100 + 'vw';
-            snowflake.style.animationDuration = Math.random() * 3 + 4 + 's'; // Скорость падения от 4 до 7 сек
+            snowflake.style.animationDuration = Math.random() * 3 + 4 + 's'; 
             snowflake.style.opacity = Math.random() * 0.5 + 0.3;
             snowflake.style.fontSize = Math.random() * 10 + 8 + 'px';
-            snowflake.style.animationDelay = Math.random() * 5 + 's';
-            snowContainer.appendChild(snowflake);
-        }
-
-        // Переменные состояния
-        let currentItem = "";
-        let currentBasePrice = 0;
-        let selectedTerm = "1 неделя";
-        let selectedTermText = "7 дн.";
-        let selectedPrice = "10.00";
-        let selectedMethod = "xrocket";
-
-        function openCheckout(itemName, price) {
-            currentItem = itemName;
-            currentBasePrice = price;
-            
-            document.getElementById('preview-name').innerText = itemName;
-            document.getElementById('total-price').innerText = price + " USDT";
-            document.getElementById('order-name').innerText = itemName;
-            document.getElementById('order-price').innerText = price + " USDT";
-
-            if(itemName.includes('+888')) {
-                document.getElementById('preview-icon').innerText = "+888";
-                document.getElementById('preview-type').innerText = "Обычный номер";
-            } else {
-                document.getElementById('preview-icon').innerText = "NFT";
-                document.getElementById('preview-type').innerText = "NFT / Подарок";
-            }
-
-            document.getElementById('screen-checkout').classList.add('active');
-        }
-
-        function closeCheckout() {
-            document.getElementById('screen-checkout').classList.remove('active');
-        }
-
-        function selectTerm(btn, termName, price) {
-            document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            selectedTerm = termName;
-            selectedPrice = price;
+            snow
